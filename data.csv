@@ -31,3 +31,6 @@ date,time,room,daylight_outside,necessity
 2026-11-09,16:20,living room,2,3
 2026-11-09,16:37,bedroom,2,4
 2026-11-10,15:14,bedroom,4,3
+2026-11-11,01:35,kitchen,1,5
+2026-11-11,23:14,bathroom,1,5
+2026-11-12,16:13,bedroom,3,4
