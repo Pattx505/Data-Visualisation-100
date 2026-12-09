@@ -38,15 +38,23 @@ Rooms use generic labels only to keep anonymity.
 
 - 03-11-2026: Topic chosen, data collection started
 - 04-11-2026: Repository created
+- [100] entries so far.
 
-## Planned
+## The sketch: "Light Switch Fireflies"
 
-- A class to represent a single light switch observation.
-- At least 100 observations by the Week 10 sketch check-in.
+The Processing sketch (light_sketch/) loads data/data.csv and draws every observation as a firefly. It doesn't need any interaction and can just be run. The window can also be resized.
 
-## Code
+How to read it:
 
-The Processing sketch (`light_sketch/`) loads `data.csv` and draws one circle per observation. Circle size shows how necessary the light was, and colour shows the daylight outside (dark blue to yellow).
+Horizontal position: time of day (00:00 to 24:00)
+Row: room
+Body size: necessity (bigger firefly = I needed the light more)
+Colour: daylight outside (blue = dark outside, yellow = bright outside)
+White ring: a "wasted" light, switched on in bright daylight (4 or 5) when I barely needed it (1 or 2)
+
+## Class
+LightEvent is a class that represents one light switch observation. The sketch creates one LightEvent object per row of data.csv. 
+Each object stores its own date, time, room, daylight and necessity, works out its own position, and draws itself with displayGlow() and displayBody(). isWasted() returns true or false for the white ring.
 
 ### Methods
 
@@ -62,3 +70,5 @@ float necessityToSize(int necessity) {
 - `float` is the return type, the value the method gives back.
 - `necessity` is the parameter, the input.
 - `return` sends the result back to the caller.
+
+The sketch also uses timeToX(), roomToY() and daylightColour() in the same way.
